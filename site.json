@@ -1,67 +1,49 @@
 {
   "name": "IRON HEART STUDIOS",
   "tagline": "Forging Worlds. Creating Legacies.",
-  "description": "Independent Game Development Studio.",
+  "description": "An independent game development studio creating immersive fantasy worlds and unforgettable adventures on Roblox.",
   "language": "en-GB",
-
   "theme": {
-    "background": "#EEF1F6",
-    "text": "#1B2433",
-    "muted": "#5B6578",
-    "accent": "#2F4BFF",
-    "font": "Bricolage Grotesque"
+    "background": "#090A0D",
+    "text": "#F1EEE8",
+    "muted": "#A6A19A",
+    "accent": "#A52D35",
+    "font": "Manrope"
   },
-
   "button": {
-    "label": "Get in touch",
+    "label": "LET'S BUILD SOMETHING",
     "url": "mailto:hello@ironheartstudios.co.uk"
   },
-
   "about": {
-    "heading": "About",
+    "heading": "A studio built on ambition",
     "paragraphs": [
-      "About Iron Heart Studios",
-      "",
-      "Forging worlds. Creating experiences. Building legacies.",
-      "",
-      "Iron Heart Studios is an independent game development studio founded by Ollie, Luke and Sam, brought together by a shared passion for gaming, creativity and ambitious world-building.",
-      "",
-      "Our vision is to create immersive, memorable gaming experiences that bring players into carefully crafted worlds filled with depth, discovery and meaningful gameplay. We believe that great games are built on more than just mechanics — they are built on atmosphere, creativity, attention to detail and the experiences players share along the way.",
-      "",
-      "With a particular appreciation for medieval, fantasy and adventure-driven experiences, we strive to push the boundaries of what's possible within Roblox, developing distinctive games that combine engaging gameplay with thoughtful design and ambitious ideas.",
-      "",
-      "As a growing studio, we're committed to continually learning, improving and raising our standards with every project. From the earliest concepts to the smallest details, we approach development with dedication, creativity and a determination to deliver something worth remembering.",
-      "",
-      "We are Iron Heart Studios. Built on ambition. Driven by creativity. Forged to create."
+      "Iron Heart Studios is an independent game development studio founded by Ollie, Luke and Sam.",
+      "We create worlds designed to be explored, stories worth discovering and experiences that stay with players long after they leave. Our work is driven by a shared passion for games, thoughtful design and the details that make a world feel alive.",
+      "Drawn to the atmosphere of medieval fantasy and adventure, we're focused on bringing bold ideas to life on Roblox. Every project is an opportunity to push further, learn more and build something players can make their own.",
+      "Built on ambition. Driven by creativity. Forged to create."
     ]
   },
-
   "items": {
-    "heading": "What I do",
+    "heading": "What drives us",
     "list": [
       {
-        "title": "First thing",
-        "text": "One or two sentences explaining it."
+        "title": "Worlds with depth",
+        "text": "Atmospheric places filled with secrets, discovery and details that reward curiosity."
       },
       {
-        "title": "Second thing",
-        "text": "One or two sentences explaining it."
+        "title": "Gameplay that matters",
+        "text": "Meaningful choices, satisfying progression and experiences worth returning to."
       },
       {
-        "title": "Third thing",
-        "text": "One or two sentences explaining it."
+        "title": "Craft without compromise",
+        "text": "A commitment to iteration, collaboration and raising the standard with every release."
       }
     ]
   },
-
   "contact": {
-    "heading": "Contact",
-    "email": "hello@example.com",
-    "links": [
-      { "label": "Instagram", "url": "https://instagram.com/yourname" },
-      { "label": "LinkedIn", "url": "https://linkedin.com/in/yourname" }
-    ]
+    "heading": "Start a conversation",
+    "email": "hello@ironheartstudios.co.uk",
+    "links": []
   },
-
-  "footer": "© 2026 Your Name"
+  "footer": "© 2026 Iron Heart Studios. All rights reserved."
 }
