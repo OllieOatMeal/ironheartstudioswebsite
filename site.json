@@ -1,7 +1,7 @@
 {
-  "name": "Your Name",
-  "tagline": "A short, clear line about what you do and who it's for.",
-  "description": "Shown in Google results and when the link is shared.",
+  "name": "IRON HEART STUDIOS",
+  "tagline": "Forging Worlds. Creating Legacies.",
+  "description": "Independent Game Development Studio.",
   "language": "en-GB",
 
   "theme": {
@@ -14,14 +14,25 @@
 
   "button": {
     "label": "Get in touch",
-    "url": "mailto:hello@example.com"
+    "url": "mailto:hello@ironheartstudios.co.uk"
   },
 
   "about": {
     "heading": "About",
     "paragraphs": [
-      "Write a few sentences about yourself, your project or your business. Keep it plain and specific.",
-      "A second paragraph is optional. Delete it if you don't need it."
+      "About Iron Heart Studios",
+      "",
+      "Forging worlds. Creating experiences. Building legacies.",
+      "",
+      "Iron Heart Studios is an independent game development studio founded by Ollie, Luke and Sam, brought together by a shared passion for gaming, creativity and ambitious world-building.",
+      "",
+      "Our vision is to create immersive, memorable gaming experiences that bring players into carefully crafted worlds filled with depth, discovery and meaningful gameplay. We believe that great games are built on more than just mechanics — they are built on atmosphere, creativity, attention to detail and the experiences players share along the way.",
+      "",
+      "With a particular appreciation for medieval, fantasy and adventure-driven experiences, we strive to push the boundaries of what's possible within Roblox, developing distinctive games that combine engaging gameplay with thoughtful design and ambitious ideas.",
+      "",
+      "As a growing studio, we're committed to continually learning, improving and raising our standards with every project. From the earliest concepts to the smallest details, we approach development with dedication, creativity and a determination to deliver something worth remembering.",
+      "",
+      "We are Iron Heart Studios. Built on ambition. Driven by creativity. Forged to create."
     ]
   },
 
