@@ -1,0 +1,56 @@
+{
+  "name": "Your Name",
+  "tagline": "A short, clear line about what you do and who it's for.",
+  "description": "Shown in Google results and when the link is shared.",
+  "language": "en-GB",
+
+  "theme": {
+    "background": "#EEF1F6",
+    "text": "#1B2433",
+    "muted": "#5B6578",
+    "accent": "#2F4BFF",
+    "font": "Bricolage Grotesque"
+  },
+
+  "button": {
+    "label": "Get in touch",
+    "url": "mailto:hello@example.com"
+  },
+
+  "about": {
+    "heading": "About",
+    "paragraphs": [
+      "Write a few sentences about yourself, your project or your business. Keep it plain and specific.",
+      "A second paragraph is optional. Delete it if you don't need it."
+    ]
+  },
+
+  "items": {
+    "heading": "What I do",
+    "list": [
+      {
+        "title": "First thing",
+        "text": "One or two sentences explaining it."
+      },
+      {
+        "title": "Second thing",
+        "text": "One or two sentences explaining it."
+      },
+      {
+        "title": "Third thing",
+        "text": "One or two sentences explaining it."
+      }
+    ]
+  },
+
+  "contact": {
+    "heading": "Contact",
+    "email": "hello@example.com",
+    "links": [
+      { "label": "Instagram", "url": "https://instagram.com/yourname" },
+      { "label": "LinkedIn", "url": "https://linkedin.com/in/yourname" }
+    ]
+  },
+
+  "footer": "© 2026 Your Name"
+}
