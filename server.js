@@ -245,45 +245,50 @@ function readBody(req, limit) {
 }
 const attempts = new Map();
 
-const SCHEMA = {
-  games: ["title", "status", "text", "image", "alt", "url", "label"],
-  updates: ["date", "title", "text", "image", "alt", "url", "label"],
-  sneakPeeks: ["image", "alt", "caption"],
-  socials: ["label", "text", "url"],
-  team: ["name", "role", "text"],
-  items: ["title", "text"],
-};
 const clip = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 const safeUrl = (u) => {
   u = clip(u, 500).trim();
   return u === "" || /^(https?:\/\/|mailto:|\/(?!\/))/i.test(u) ? u : null;
 };
-const EDITABLE = [...Object.keys(SCHEMA), "about"];
 
-function cleanSite(input, cur) {
-  const out = {};
-  for (const [key, fields] of Object.entries(SCHEMA)) {
-    const src = input[key];
-    if (!src || typeof src !== "object") continue;
-    const list = (Array.isArray(src.list) ? src.list : []).slice(0, 100).map((it) => {
-      const o = {};
-      for (const f of fields) {
-        if (typeof (it && it[f]) !== "string") continue;
-        const v = f === "url" || f === "image" ? safeUrl(it[f]) : clip(it[f], f === "text" ? 8000 : 300);
-        if (v === null) throw new Error(`That link isn't valid: ${it[f]}. Use https://…, mailto:… or a /path.`);
-        if (v !== "") o[f] = v;
-      }
-      return o;
-    });
-    out[key] = { ...(cur[key] || {}), heading: clip(src.heading, 200) || (cur[key] && cur[key].heading) || "", list };
-    if (typeof src.intro === "string") out[key].intro = clip(src.intro, 600);
+// Keep the editor flexible enough to manage the complete site.json while validating
+// values before they are committed to GitHub.
+function sanitizeSiteValue(value, key = "", depth = 0) {
+  if (depth > 12) throw new Error("The site settings are nested too deeply.");
+  if (value === null || typeof value === "boolean") return value;
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw new Error("A setting contains an invalid number.");
+    return value;
   }
-  const a = input.about;
-  if (a && typeof a === "object")
-    out.about = { ...(cur.about || {}), heading: clip(a.heading, 200), paragraphs: (Array.isArray(a.paragraphs) ? a.paragraphs : []).slice(0, 20).map((p) => clip(p, 4000)).filter(Boolean) };
-  return { ...cur, ...out };
+  if (typeof value === "string") {
+    const text = value.slice(0, 12000);
+    if (/(url|image|src|href|action)$/i.test(key)) {
+      const checked = safeUrl(text);
+      if (checked === null) throw new Error(`Invalid link or image path in "${key}". Use https://, mailto: or a site path beginning with /.`);
+      return checked;
+    }
+    return text;
+  }
+  if (Array.isArray(value)) return value.slice(0, 200).map((item) => sanitizeSiteValue(item, "", depth + 1));
+  if (value && typeof value === "object") {
+    const clean = {};
+    for (const [childKey, childValue] of Object.entries(value).slice(0, 200)) {
+      if (["__proto__", "prototype", "constructor"].includes(childKey)) continue;
+      clean[childKey] = sanitizeSiteValue(childValue, childKey, depth + 1);
+    }
+    return clean;
+  }
+  throw new Error("The site settings contain an unsupported value.");
 }
 
+function cleanSite(input, current) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("The site settings must be a JSON object.");
+  }
+  const cleaned = sanitizeSiteValue(input);
+  if (!cleaned.name || typeof cleaned.name !== "string") cleaned.name = current.name || "Iron Heart Studios";
+  return cleaned;
+}
 const imgOk = (b) =>
   (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) || (b[0] === 0xff && b[1] === 0xd8) ||
   b.slice(0, 4).toString() === "GIF8" || (b.slice(0, 4).toString() === "RIFF" && b.slice(8, 12).toString() === "WEBP");
@@ -346,7 +351,7 @@ async function handleApi(req, res, route) {
   if (!loggedIn(req)) return json(res, 401, { error: "Not logged in" });
   if (!post && route === "/admin/api/site") {
     const cur = await currentSite();
-    return json(res, 200, { mode: ghMode() ? "github" : "local", site: Object.fromEntries(EDITABLE.filter((k) => cur[k]).map((k) => [k, cur[k]])) });
+    return json(res, 200, { mode: ghMode() ? "github" : "local", site: cur });
   }
   if (post && route === "/admin/api/save") {
     const body = JSON.parse(await readBody(req, 30000000));
