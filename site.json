@@ -41,7 +41,7 @@
     ]
   },
   "contact": {
-    "heading": "Start a conversation",
+    "heading": "Find us",
     "email": "hello@ironheartstudios.co.uk",
     "links": [
       {
@@ -145,7 +145,7 @@
     "list": [
       {
         "label": "Discord",
-        "text": "Join the community",
+        "text": "Join our community",
         "url": "https://discord.gg/e6EAYYgWMj"
       },
       {

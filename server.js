@@ -209,6 +209,161 @@ function sitemap(site) {
     .map((r) => `  <url><loc>${esc(base + (r === "/" ? "/" : r))}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
+// ---------- Admin editor ----------
+// Needs env var ADMIN_PASSWORD. With GITHUB_TOKEN + GITHUB_REPO (+ GITHUB_BRANCH) set, saves are
+// committed to GitHub and Railway redeploys. Without them it writes files on this machine (local use).
+
+const crypto = require("crypto");
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const GH = { token: process.env.GITHUB_TOKEN, repo: process.env.GITHUB_REPO, branch: process.env.GITHUB_BRANCH || "main" };
+const ghMode = () => Boolean(GH.token && GH.repo);
+const COOKIE = "ihs_admin";
+const sha = (v) => crypto.createHash("sha256").update(v).digest();
+const sign = (v) => crypto.createHmac("sha256", sha("ihs-session:" + ADMIN_PASSWORD)).update(v).digest("hex");
+const safeEq = (a, b) => crypto.timingSafeEqual(sha(String(a)), sha(String(b)));
+const cookies = (req) =>
+  Object.fromEntries((req.headers.cookie || "").split(";").map((c) => c.trim().split(/=(.*)/s).slice(0, 2)).filter((p) => p[0]));
+function loggedIn(req) {
+  const [exp, sig] = (cookies(req)[COOKIE] || "").split(".");
+  return Boolean(exp && sig && Number(exp) > Date.now() && safeEq(sig, sign(exp)));
+}
+const json = (res, status, obj) => {
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+  res.end(JSON.stringify(obj));
+};
+function readBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > limit) { reject(new Error("Request too large")); req.destroy(); } else chunks.push(c);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+    req.on("error", reject);
+  });
+}
+const attempts = new Map();
+
+const SCHEMA = {
+  games: ["title", "status", "text", "image", "alt", "url", "label"],
+  updates: ["date", "title", "text", "image", "alt", "url", "label"],
+  sneakPeeks: ["image", "alt", "caption"],
+  socials: ["label", "text", "url"],
+  team: ["name", "role", "text"],
+  items: ["title", "text"],
+};
+const clip = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+const safeUrl = (u) => {
+  u = clip(u, 500).trim();
+  return u === "" || /^(https?:\/\/|mailto:|\/(?!\/))/i.test(u) ? u : null;
+};
+const EDITABLE = [...Object.keys(SCHEMA), "about"];
+
+function cleanSite(input, cur) {
+  const out = {};
+  for (const [key, fields] of Object.entries(SCHEMA)) {
+    const src = input[key];
+    if (!src || typeof src !== "object") continue;
+    const list = (Array.isArray(src.list) ? src.list : []).slice(0, 100).map((it) => {
+      const o = {};
+      for (const f of fields) {
+        if (typeof (it && it[f]) !== "string") continue;
+        const v = f === "url" || f === "image" ? safeUrl(it[f]) : clip(it[f], f === "text" ? 8000 : 300);
+        if (v === null) throw new Error(`That link isn't valid: ${it[f]}. Use https://…, mailto:… or a /path.`);
+        if (v !== "") o[f] = v;
+      }
+      return o;
+    });
+    out[key] = { ...(cur[key] || {}), heading: clip(src.heading, 200) || (cur[key] && cur[key].heading) || "", list };
+    if (typeof src.intro === "string") out[key].intro = clip(src.intro, 600);
+  }
+  const a = input.about;
+  if (a && typeof a === "object")
+    out.about = { ...(cur.about || {}), heading: clip(a.heading, 200), paragraphs: (Array.isArray(a.paragraphs) ? a.paragraphs : []).slice(0, 20).map((p) => clip(p, 4000)).filter(Boolean) };
+  return { ...cur, ...out };
+}
+
+const imgOk = (b) =>
+  (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) || (b[0] === 0xff && b[1] === 0xd8) ||
+  b.slice(0, 4).toString() === "GIF8" || (b.slice(0, 4).toString() === "RIFF" && b.slice(8, 12).toString() === "WEBP");
+
+async function gh(method, p, body, accept) {
+  return fetch(`https://api.github.com/repos/${GH.repo}${p}`, {
+    method,
+    headers: { Authorization: `Bearer ${GH.token}`, Accept: accept || "application/vnd.github+json", "User-Agent": "ihs-site-editor", "X-GitHub-Api-Version": "2022-11-28", ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+}
+async function currentSite() {
+  if (!ghMode()) return loadSite();
+  const r = await gh("GET", `/contents/site.json?ref=${encodeURIComponent(GH.branch)}`, null, "application/vnd.github.raw+json");
+  if (!r.ok) throw new Error(`Couldn't read site.json from GitHub (${r.status}). Check GITHUB_TOKEN, GITHUB_REPO and GITHUB_BRANCH.`);
+  return JSON.parse(await r.text());
+}
+async function persist(repoPath, buf, message) {
+  if (!ghMode()) {
+    const full = path.join(__dirname, repoPath);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    return fs.writeFileSync(full, buf);
+  }
+  let sha1;
+  const g = await gh("GET", `/contents/${repoPath}?ref=${encodeURIComponent(GH.branch)}`);
+  if (g.ok) sha1 = (await g.json()).sha;
+  else if (g.status !== 404) throw new Error(`GitHub read failed (${g.status}).`);
+  const r = await gh("PUT", `/contents/${repoPath}`, { message, content: buf.toString("base64"), branch: GH.branch, ...(sha1 ? { sha: sha1 } : {}) });
+  if (!r.ok) throw new Error(`GitHub save failed (${r.status}). The token needs Contents: read and write access to the repo.`);
+}
+
+async function handleApi(req, res, route) {
+  if (!ADMIN_PASSWORD) return json(res, 503, { error: "The editor is switched off. Set the ADMIN_PASSWORD environment variable." });
+  const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+  const post = req.method === "POST";
+  if (post) {
+    const o = req.headers.origin;
+    let ok = !o;
+    if (o) try { ok = new URL(o).host === req.headers.host; } catch {}
+    if (!ok || req.headers["x-requested-with"] !== "fetch") return json(res, 403, { error: "Request blocked." });
+  }
+  if (post && route === "/admin/api/login") {
+    const a = attempts.get(ip);
+    if (a && Date.now() - a.t < 600000 && a.n >= 10) return json(res, 429, { error: "Too many attempts. Try again in 10 minutes." });
+    const body = JSON.parse((await readBody(req, 10000)) || "{}");
+    if (!safeEq(body.password || "", ADMIN_PASSWORD)) {
+      const n = a && Date.now() - a.t < 600000 ? a.n + 1 : 1;
+      attempts.set(ip, { n, t: a && n > 1 ? a.t : Date.now() });
+      return json(res, 401, { error: "Wrong password" });
+    }
+    attempts.delete(ip);
+    const exp = String(Date.now() + 12 * 3600 * 1000);
+    res.setHeader("Set-Cookie", `${COOKIE}=${exp}.${sign(exp)}; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=43200${req.headers["x-forwarded-proto"] === "https" ? "; Secure" : ""}`);
+    return json(res, 200, { ok: true });
+  }
+  if (post && route === "/admin/api/logout") {
+    res.setHeader("Set-Cookie", `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=0`);
+    return json(res, 200, { ok: true });
+  }
+  if (!loggedIn(req)) return json(res, 401, { error: "Not logged in" });
+  if (!post && route === "/admin/api/site") {
+    const cur = await currentSite();
+    return json(res, 200, { mode: ghMode() ? "github" : "local", site: Object.fromEntries(EDITABLE.filter((k) => cur[k]).map((k) => [k, cur[k]])) });
+  }
+  if (post && route === "/admin/api/save") {
+    const body = JSON.parse(await readBody(req, 30000000));
+    const next = cleanSite(body.site || {}, await currentSite());
+    const files = (Array.isArray(body.files) ? body.files : []).slice(0, 20).map((f) => {
+      const m = /^\/uploads\/([a-z0-9][a-z0-9._-]{0,80}\.(webp|jpe?g|png|gif))$/.exec(String(f.path));
+      const buf = Buffer.from(String(f.base64 || ""), "base64");
+      if (!m || !buf.length || buf.length > 6e6 || !imgOk(buf)) throw new Error("One of the images couldn't be accepted.");
+      return { repoPath: `public/uploads/${m[1]}`, buf };
+    });
+    for (const f of files) await persist(f.repoPath, f.buf, `Add image ${path.basename(f.repoPath)} via editor`);
+    await persist("site.json", Buffer.from(JSON.stringify(next, null, 2) + "\n"), "Update site content via editor");
+    return json(res, 200, { ok: true, message: ghMode() ? "Saved to GitHub. Your changes will be live in about a minute." : "Saved to site.json." });
+  }
+  return json(res, 404, { error: "Not found" });
+}
+
 // ---------- Server ----------
 
 const server = http.createServer((req, res) => {
@@ -222,6 +377,18 @@ const server = http.createServer((req, res) => {
     return res.end("Bad request");
   }
   const route = urlPath.length > 1 ? urlPath.replace(/\/+$/, "") || "/" : urlPath;
+
+  // Admin editor
+  if (route === "/admin") {
+    res.writeHead(ADMIN_PASSWORD ? 200 : 503, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
+    return res.end(ADMIN_PASSWORD ? fs.readFileSync(path.join(__dirname, "admin.html")) : "The editor is switched off. Set the ADMIN_PASSWORD environment variable.");
+  }
+  if (route.startsWith("/admin/api/")) {
+    handleApi(req, res, route).catch((err) => {
+      if (!res.headersSent) json(res, 400, { error: err.message });
+    });
+    return;
+  }
 
   // Pages, built fresh from site.json
   if (route === "/" || route === "/index.html" || PAGES[route] || route === "/sitemap.xml") {

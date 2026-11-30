@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Site editor | Iron Heart Studios</title>
+<style>
+:root{color-scheme:dark;--gold:#c2a779;--red:#a52d35;--line:rgba(210,190,158,.2)}
+*{box-sizing:border-box}body{margin:0;background:#090A0D;color:#F1EEE8;font:15px/1.5 system-ui,sans-serif;padding:0 16px 110px}
+#app{max-width:820px;margin:0 auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 6px}
+h1{font-size:1.15rem;margin:0;letter-spacing:.05em;color:var(--gold)}.hint{color:#a6a19a;margin:4px 0 18px}
+details{border:1px solid var(--line);margin:0 0 12px;background:rgba(255,255,255,.025)}summary{cursor:pointer;padding:14px 16px;font-weight:700}
+details>*:not(summary){margin:0 16px 14px}label{display:grid;gap:4px;margin:10px 0;font-size:.8rem;color:#a6a19a}
+input,textarea{width:100%;padding:10px;background:#12141a;border:1px solid var(--line);color:#F1EEE8;font:inherit;border-radius:4px}
+button{padding:9px 14px;border:1px solid var(--gold);background:var(--red);color:#fff;font:inherit;font-weight:700;border-radius:4px;cursor:pointer}
+button.ghost{background:transparent;color:#F1EEE8;border-color:var(--line);padding:5px 10px}button.danger{color:#ff8b8b}
+button.add{background:transparent;border-style:dashed;color:var(--gold);width:100%}
+.card{border:1px solid var(--line);padding:12px 14px;margin:0 0 12px;background:#0d0f14}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.row span{display:flex;gap:6px}.imgf{margin:10px 0;display:grid;gap:6px;font-size:.8rem;color:#a6a19a}.imgf img{max-width:220px;border:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:16px;align-items:center;padding:12px;background:#090A0Df2;border-top:1px solid var(--line)}
+#msg.err{color:#ff8b8b}#msg.ok{color:#8fd19e}.login{max-width:340px;margin:18vh auto 0;display:grid;gap:12px}
+</style></head><body><div id="app"></div>
+<script>
+const $=(s)=>document.querySelector(s);
+const h=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==="class")e.className=v;else if(a.startsWith("on"))e[a]=v;else if(v!=null&&v!==false)e.setAttribute(a,v)}k.flat().forEach(c=>e.append(c&&c.nodeType?c:document.createTextNode(c==null?"":c)));return e};
+const api=async(p,b)=>{const r=await fetch("/admin/api/"+p,{method:b?"POST":"GET",headers:{"Content-Type":"application/json","X-Requested-With":"fetch"},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.statusText),{status:r.status});return j};
+const SECTIONS=[
+ {key:"games",label:"Games",one:"game",intro:1,fields:[["title","Title"],["status","Status (e.g. In development, Live)"],["text","Description","area"],["image","Cover image","image"],["url","Link (e.g. Roblox page)"],["label","Button text (default: Play on Roblox)"]],blank:()=>({})},
+ {key:"updates",label:"Updates",one:"update",intro:1,fields:[["date","Date","date"],["title","Title"],["text","Text (blank line = new paragraph)","area"],["image","Image","image"],["url","Link"],["label","Link text"]],blank:()=>({date:new Date().toISOString().slice(0,10)})},
+ {key:"sneakPeeks",label:"Sneak peeks",one:"sneak peek",intro:1,fields:[["image","Image","image"],["caption","Caption"]],blank:()=>({})},
+ {key:"socials",label:"Socials",one:"social link",intro:1,fields:[["label","Name (e.g. Discord)"],["text","Short description"],["url","Link"]],blank:()=>({})},
+ {key:"team",label:"Team",one:"person",fields:[["name","Name"],["role","Role"],["text","About them (optional)","area"]],blank:()=>({})},
+ {key:"items",label:"What drives us (home page)",one:"card",fields:[["title","Title"],["text","Text","area"]],blank:()=>({})}];
+let site,mode,pending={},preview={},open=new Set();
+const msg=(t,c)=>{const m=$("#msg");if(m){m.textContent=t;m.className=c||""}};
+const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render()};
+const txt=(o,k,label,area)=>{const i=h(area?"textarea":"input",area?{rows:4}:{type:"text"});i.value=o[k]??"";i.oninput=()=>o[k]=i.value;return h("label",{},label,i)};
+async function prep(f){const b=await createImageBitmap(f),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext("2d").drawImage(b,0,0,c.width,c.height);let u=c.toDataURL("image/webp",.85),x="webp";if(!u.startsWith("data:image/webp")){u=c.toDataURL("image/jpeg",.88);x="jpg"}const n=(f.name.replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"image").slice(0,40);return{path:`/uploads/${n}-${Date.now().toString(36)}.${x}`,data:u.split(",")[1],url:u}}
+function imageField(o,k,label){const f=h("input",{type:"file",accept:"image/*"});f.onchange=async()=>{if(!f.files[0])return;try{const r=await prep(f.files[0]);pending[r.path]=r.data;preview[r.path]=r.url;o[k]=r.path;render()}catch(e){msg("Couldn't read that image",  "err")}};
+ return h("div",{class:"imgf"},label,o[k]?h("img",{src:preview[o[k]]||o[k]}):"",f,o[k]?h("button",{class:"ghost",onclick:()=>{o[k]="";render()}},"Remove image"):"")}
+const field=(o,[k,l,t])=>t==="image"?imageField(o,k,l):t==="date"?(()=>{const i=h("input",{type:"date"});i.value=o[k]||"";i.oninput=()=>o[k]=i.value;return h("label",{},l,i)})():txt(o,k,l,t==="area");
+function section(s){const d=site[s.key]??={heading:s.label,list:[]};d.list??=[];
+ const el=h("details",{},h("summary",{},`${s.label} (${d.list.length})`),txt(d,"heading","Page heading"),s.intro?txt(d,"intro","Intro text under the heading"):"",
+  d.list.map((it,i)=>h("div",{class:"card"},h("div",{class:"row"},h("strong",{},it.title||it.name||it.label||it.caption||`${s.one} ${i+1}`),h("span",{},h("button",{class:"ghost",onclick:()=>move(d.list,i,-1)},"↑"),h("button",{class:"ghost",onclick:()=>move(d.list,i,1)},"↓"),h("button",{class:"ghost danger",onclick:()=>{if(confirm("Delete this entry?")){d.list.splice(i,1);render()}}},"Delete"))),s.fields.map(f=>field(it,f)))),
+  h("button",{class:"add",onclick:()=>{open.add(s.key);d.list.push(s.blank());render()}},`+ Add ${s.one}`));
+ el.open=open.has(s.key);el.ontoggle=()=>el.open?open.add(s.key):open.delete(s.key);return el}
+function about(){const a=site.about??={heading:"",paragraphs:[]};const t=h("textarea",{rows:10});t.value=(a.paragraphs||[]).join("\n\n");t.oninput=()=>a.paragraphs=t.value.split(/\n{2,}/).map(x=>x.trim()).filter(Boolean);
+ const el=h("details",{},h("summary",{},"About (home page)"),txt(a,"heading","Heading"),h("label",{},"Text (blank line = new paragraph)",t));el.open=open.has("about");el.ontoggle=()=>el.open?open.add("about"):open.delete("about");return el}
+async function save(){msg("Saving…");const b=JSON.stringify(site),files=Object.entries(pending).filter(([p])=>b.includes(p)).map(([path,base64])=>({path,base64}));
+ try{const r=await api("save",{site,files});files.forEach(f=>delete pending[f.path]);msg(r.message,"ok")}catch(e){msg(e.message,"err")}}
+async function logout(){await api("logout",{}).catch(()=>{});start()}
+function render(){$("#app").replaceChildren(h("header",{},h("h1",{},"IRON HEART STUDIOS · SITE EDITOR"),h("button",{class:"ghost",onclick:logout},"Log out")),
+ h("p",{class:"hint"},mode==="github"?"Saving sends your changes to GitHub, and the live site updates in about a minute.":"Local mode: saving writes to site.json on this computer."),
+ about(),SECTIONS.map(section),h("div",{class:"bar"},h("span",{id:"msg"}),h("button",{onclick:save},"Save changes")))}
+function login(m){const p=h("input",{type:"password",placeholder:"Password",autofocus:true}),e=h("span",{id:"msg",class:"err"},m||"");
+ const go=async()=>{try{await api("login",{password:p.value});start()}catch(x){e.textContent=x.message}};p.onkeydown=(ev)=>ev.key==="Enter"&&go();
+ $("#app").replaceChildren(h("div",{class:"login"},h("h1",{},"IRON HEART STUDIOS · SITE EDITOR"),p,h("button",{onclick:go},"Log in"),e))}
+async function start(){try{const r=await api("site");site=r.site;mode=r.mode;render()}catch(e){login(e.status===401?"":e.message)}}
+start();
+</script></body></html>
