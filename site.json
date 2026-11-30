@@ -43,7 +43,27 @@
   "contact": {
     "heading": "Start a conversation",
     "email": "hello@ironheartstudios.co.uk",
-    "links": []
+    "links": [],
+    "nav": "Contact"
   },
-  "footer": "© 2026 Iron Heart Studios. All rights reserved."
+  "footer": "© 2026 Iron Heart Studios. All rights reserved.",
+  "url": "https://www.ironheartstudios.co.uk",
+  "team": {
+    "heading": "The founders",
+    "nav": "Team",
+    "list": [
+      {
+        "name": "Ollie",
+        "role": "Co-founder"
+      },
+      {
+        "name": "Luke",
+        "role": "Co-founder"
+      },
+      {
+        "name": "Sam",
+        "role": "Co-founder"
+      }
+    ]
+  }
 }

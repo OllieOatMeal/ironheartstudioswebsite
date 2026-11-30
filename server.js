@@ -51,10 +51,21 @@ function render(site) {
     : "";
 
   const c = site.contact;
+  const form = c && c.formAction
+    ? `<form class="contact-form" action="${esc(c.formAction)}" method="POST">
+          ${Object.entries(c.formFields || {}).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join("")}
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button" type="submit">SEND MESSAGE</button>
+        </form>`
+    : "";
   const contact = c
     ? `<section id="contact">
         <h2>${esc(c.heading)}</h2>
         ${c.email ? `<p><a class="big-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ""}
+        ${form}
         <ul class="links">
           ${(c.links || [])
             .map((l) => `<li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`)
@@ -63,10 +74,34 @@ function render(site) {
       </section>`
     : "";
 
+  const projects = site.projects
+    ? `<section id="projects">
+        <h2>${esc(site.projects.heading)}</h2>
+        <ul class="items projects">
+          ${(site.projects.list || [])
+            .map((p) => `<li>${p.status ? `<span class="tag">${esc(p.status)}</span>` : ""}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.url ? `<a class="more" href="${esc(p.url)}" rel="noopener">${esc(p.label || "Play on Roblox")} &rarr;</a>` : ""}</li>`)
+            .join("\n")}
+        </ul>
+      </section>`
+    : "";
+
+  const team = site.team
+    ? `<section id="team">
+        <h2>${esc(site.team.heading)}</h2>
+        <ul class="items team">
+          ${(site.team.list || [])
+            .map((m) => `<li><h3>${esc(m.name)}</h3><p class="role">${esc(m.role)}</p>${m.text ? `<p>${esc(m.text)}</p>` : ""}</li>`)
+            .join("\n")}
+        </ul>
+      </section>`
+    : "";
+
   const nav = [
     site.about && '<a href="#about">About</a>',
-    site.items && `<a href="#work">${esc(site.items.heading)}</a>`,
-    c && `<a href="#contact">${esc(c.heading)}</a>`,
+    site.projects && `<a href="#projects">${esc(site.projects.nav || site.projects.heading)}</a>`,
+    site.items && `<a href="#work">${esc(site.items.nav || site.items.heading)}</a>`,
+    site.team && `<a href="#team">${esc(site.team.nav || site.team.heading)}</a>`,
+    c && `<a href="#contact">${esc(c.nav || c.heading)}</a>`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -80,6 +115,10 @@ function render(site) {
   <meta name="description" content="${esc(site.description || site.tagline)}">
   <meta property="og:title" content="${esc(site.name)}">
   <meta property="og:description" content="${esc(site.description || site.tagline)}">
+  <meta name="theme-color" content="${esc(t.background || "#090A0D")}">
+  <meta property="og:type" content="website">
+  ${site.url ? `<link rel="canonical" href="${esc(site.url)}"><meta property="og:url" content="${esc(site.url)}">` : ""}
+  ${site.image ? `<meta property="og:image" content="${esc(site.image)}"><meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,27 +135,46 @@ function render(site) {
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="/">${esc(site.name)}</a>
     <nav>${nav}</nav>
   </header>
-  <main>
+  <main id="main">
     <section class="hero">
       <h1>${esc(site.name)}</h1>
       <p class="tagline">${esc(site.tagline)}</p>
-      ${site.button ? `<a class="button" href="${esc(site.button.url)}">${esc(site.button.label)}</a>` : ""}
+      <div class="actions">${site.button ? `<a class="button" href="${esc(site.button.url)}">${esc(site.button.label)}</a>` : ""}${site.secondaryButton ? `<a class="button ghost" href="${esc(site.secondaryButton.url)}" rel="noopener">${esc(site.secondaryButton.label)}</a>` : ""}</div>
     </section>
     ${about}
+    ${projects}
     ${items}
+    ${team}
     ${contact}
   </main>
   <footer>${esc(site.footer || "")}</footer>
+  <script>
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll("main section:not(.hero), .items li").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+    }
+  </script>
 </body>
 </html>`;
 }
 
 const server = http.createServer((req, res) => {
-  const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    return res.end("Bad request");
+  }
 
   // Home page, built fresh from site.json
   if (urlPath === "/" || urlPath === "/index.html") {
