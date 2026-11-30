@@ -11,7 +11,7 @@
     "font": "Manrope"
   },
   "button": {
-    "label": "LET'S BUILD SOMETHING",
+    "label": "REACH OUT TO US",
     "url": "mailto:hello@ironheartstudios.co.uk"
   },
   "about": {
@@ -50,19 +50,19 @@
   "url": "https://www.ironheartstudios.co.uk",
   "team": {
     "heading": "The founders",
-    "nav": "Team",
+    "nav": "Our Team",
     "list": [
       {
         "name": "Ollie",
-        "role": "Co-founder"
+        "role": "Team Manager"
       },
       {
         "name": "Luke",
-        "role": "Co-founder"
+        "role": "Lead Developer"
       },
       {
         "name": "Sam",
-        "role": "Co-founder"
+        "role": "Developer"
       }
     ]
   }
