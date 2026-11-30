@@ -16,6 +16,12 @@ button.add{background:transparent;border-style:dashed;color:var(--gold);width:10
 .row span{display:flex;gap:6px}.imgf{margin:10px 0;display:grid;gap:6px;font-size:.8rem;color:#a6a19a}.imgf img{max-width:220px;border:1px solid var(--line)}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:16px;align-items:center;padding:12px;background:#090A0Df2;border-top:1px solid var(--line)}
 #msg.err{color:#ff8b8b}#msg.ok{color:#8fd19e}.login{max-width:340px;margin:18vh auto 0;display:grid;gap:12px}
+.password-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.login label{display:grid;gap:7px;margin:0;color:#c2a779;font-size:.82rem}
+.login input[type="password"],.login input[type="text"]{display:block!important;width:100%;min-width:0;min-height:50px;padding:12px 14px;background:#12141a!important;border:1px solid rgba(210,190,158,.35)!important;border-radius:4px;color:#F1EEE8!important;-webkit-text-fill-color:#F1EEE8!important;caret-color:#c2a779!important;font:16px/1.4 system-ui,sans-serif!important;letter-spacing:.06em;opacity:1!important;appearance:none;-webkit-appearance:none}
+.password-row button{min-width:66px;min-height:50px}
+.password-feedback{min-height:1.2em;color:#c2a779;font-size:.78rem}
+.login button[type="submit"]{min-height:48px}
 </style></head><body><div id="app"></div>
 <script>
 const $=(s)=>document.querySelector(s);
@@ -49,9 +55,82 @@ async function logout(){await api("logout",{}).catch(()=>{});start()}
 function render(){$("#app").replaceChildren(h("header",{},h("h1",{},"IRON HEART STUDIOS · SITE EDITOR"),h("button",{class:"ghost",onclick:logout},"Log out")),
  h("p",{class:"hint"},mode==="github"?"Saving sends your changes to GitHub, and the live site updates in about a minute.":"Local mode: saving writes to site.json on this computer."),
  about(),SECTIONS.map(section),h("div",{class:"bar"},h("span",{id:"msg"}),h("button",{onclick:save},"Save changes")))}
-function login(m){const p=h("input",{type:"password",placeholder:"Password",autofocus:true}),e=h("span",{id:"msg",class:"err"},m||"");
- const go=async()=>{try{await api("login",{password:p.value});start()}catch(x){e.textContent=x.message}};p.onkeydown=(ev)=>ev.key==="Enter"&&go();
- $("#app").replaceChildren(h("div",{class:"login"},h("h1",{},"IRON HEART STUDIOS · SITE EDITOR"),p,h("button",{onclick:go},"Log in"),e))}
+function login(m) {
+  const p = document.createElement("input");
+  p.type = "password";
+  p.name = "password";
+  p.placeholder = "Enter your admin password";
+  p.autocomplete = "current-password";
+  p.autocapitalize = "off";
+  p.spellcheck = false;
+  p.required = true;
+  p.setAttribute("aria-label", "Admin password");
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "ghost";
+  toggle.textContent = "Show";
+  toggle.setAttribute("aria-label", "Show password");
+  toggle.addEventListener("click", () => {
+    const reveal = p.type === "password";
+    p.type = reveal ? "text" : "password";
+    toggle.textContent = reveal ? "Hide" : "Show";
+    toggle.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+    p.focus();
+  });
+
+  const row = document.createElement("div");
+  row.className = "password-row";
+  row.append(p, toggle);
+
+  const label = document.createElement("label");
+  label.append("Admin password", row);
+
+  const feedback = document.createElement("span");
+  feedback.className = "password-feedback";
+  feedback.textContent = "No characters entered";
+  p.addEventListener("input", () => {
+    const count = p.value.length;
+    feedback.textContent = count ? count + " character" + (count === 1 ? "" : "s") + " entered" : "No characters entered";
+  });
+
+  const e = h("span", { id: "msg", class: "err" }, m || "");
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.textContent = "Log in";
+
+  const form = document.createElement("form");
+  form.className = "login";
+  form.append(h("h1", {}, "IRON HEART STUDIOS - SITE EDITOR"), label, feedback, submit, e);
+
+  let busy = false;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    if (!p.value) {
+      e.textContent = "Enter your admin password.";
+      p.focus();
+      return;
+    }
+    busy = true;
+    submit.disabled = true;
+    submit.textContent = "Logging in...";
+    try {
+      await api("login", { password: p.value });
+      await start();
+    } catch (error) {
+      e.textContent = error.message;
+      submit.disabled = false;
+      submit.textContent = "Log in";
+      p.focus();
+    } finally {
+      busy = false;
+    }
+  });
+
+  $("#app").replaceChildren(form);
+  p.focus();
+}
 async function start(){try{const r=await api("site");site=r.site;mode=r.mode;render()}catch(e){login(e.status===401?"":e.message)}}
 start();
 </script></body></html>
