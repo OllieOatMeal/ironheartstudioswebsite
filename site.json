@@ -63,15 +63,19 @@
     "list": [
       {
         "name": "Ollie",
-        "role": "Co-founder"
+        "role": "Director"
       },
       {
         "name": "Luke",
-        "role": "Co-founder"
+        "role": "Lead Developer"
       },
       {
         "name": "Sam",
-        "role": "Co-founder"
+        "role": "Developer"
+      },
+      {
+        "name": "Claude",
+        "role": "Developer"
       }
     ]
   },
