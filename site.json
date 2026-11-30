@@ -63,23 +63,27 @@
     "list": [
       {
         "name": "Ollie",
-        "role": "Director"
+        "role": "Co-Founder",
+        "text": "I'm Ollie and I'm the Director and Team lead for Iron Heart Studios. My job is to ensure that we point in the right direction and ensure all games are up to our standards."
       },
       {
         "name": "Luke",
-        "role": "Lead Developer"
+        "role": "Co-Founder",
+        "text": "I'm Luke and I'm the Development Lead. I create ideas for games and turn them into reality. I work hard with my team to ensure each game meets our expectations."
       },
       {
         "name": "Sam",
-        "role": "Developer"
+        "role": "Co-Founder",
+        "text": "I'm Luke and I'm the Slop Lead. I ensure all our games are rinsed by AI before they are published to our platforms."
       },
       {
         "name": "Claude",
-        "role": "Developer"
+        "role": "Developer",
+        "text": "I'm Luke and I make all our games from scratch."
       }
     ]
   },
-  "image": "https://www.ironheartstudios.co.uk/og.jpg",
+  "image": "/uploads/iron-heart-studios-group-banner-mx2ogwtu.webp",
   "hero": {
     "image": "/hero.webp"
   },
