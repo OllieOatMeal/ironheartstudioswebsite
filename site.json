@@ -11,7 +11,7 @@
     "font": "Manrope"
   },
   "button": {
-    "label": "REACH OUT TO US",
+    "label": "LET'S BUILD SOMETHING",
     "url": "mailto:hello@ironheartstudios.co.uk"
   },
   "about": {
@@ -43,27 +43,120 @@
   "contact": {
     "heading": "Start a conversation",
     "email": "hello@ironheartstudios.co.uk",
-    "links": [],
+    "links": [
+      {
+        "label": "Discord",
+        "url": "https://discord.gg/e6EAYYgWMj"
+      },
+      {
+        "label": "Roblox Group",
+        "url": "https://www.roblox.com/communities/13265722/IHS-Iron-Heart-Studios"
+      }
+    ],
     "nav": "Contact"
   },
   "footer": "© 2026 Iron Heart Studios. All rights reserved.",
   "url": "https://www.ironheartstudios.co.uk",
   "team": {
     "heading": "The founders",
-    "nav": "Our Team",
+    "nav": "Team",
     "list": [
       {
         "name": "Ollie",
-        "role": "Team Manager"
+        "role": "Co-founder"
       },
       {
         "name": "Luke",
-        "role": "Lead Developer"
+        "role": "Co-founder"
       },
       {
         "name": "Sam",
-        "role": "Developer"
+        "role": "Co-founder"
       }
     ]
+  },
+  "image": "https://www.ironheartstudios.co.uk/og.jpg",
+  "hero": {
+    "image": "/hero.webp"
+  },
+  "emblem": {
+    "image": "/emblem.webp",
+    "alt": "Iron Heart Studios emblem"
+  },
+  "banner": {
+    "image": "/banner.webp",
+    "alt": "A dark castle beneath a stormy sky with the Iron Heart Studios crest"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Games",
+      "url": "/games"
+    },
+    {
+      "label": "Updates",
+      "url": "/updates"
+    },
+    {
+      "label": "Sneak Peeks",
+      "url": "/sneak-peeks"
+    },
+    {
+      "label": "Socials",
+      "url": "/socials"
+    },
+    {
+      "label": "Contact",
+      "url": "/#contact"
+    }
+  ],
+  "games": {
+    "heading": "Our games",
+    "intro": "The worlds we're building on Roblox.",
+    "empty": "Our games will appear here. Check back soon.",
+    "list": [
+      {
+        "title": "GraveHaul",
+        "text": "An Iron Heart Studios experience on Roblox.",
+        "url": "https://www.roblox.com/games/137857967367238/Gravehaul",
+        "label": "Play on Roblox"
+      }
+    ]
+  },
+  "updates": {
+    "heading": "Updates",
+    "intro": "News, progress and behind-the-scenes notes from the studio.",
+    "empty": "No updates yet. Check back soon.",
+    "list": []
+  },
+  "sneakPeeks": {
+    "heading": "Sneak peeks",
+    "intro": "Early looks at what we're working on.",
+    "empty": "Sneak peeks are coming soon.",
+    "list": []
+  },
+  "socials": {
+    "heading": "Find us online",
+    "intro": "Follow along, join the community and get in touch.",
+    "includeEmail": true,
+    "list": [
+      {
+        "label": "Discord",
+        "text": "Join the community",
+        "url": "https://discord.gg/e6EAYYgWMj"
+      },
+      {
+        "label": "Roblox Group",
+        "text": "IHS - Iron Heart Studios",
+        "url": "https://www.roblox.com/communities/13265722/IHS-Iron-Heart-Studios"
+      }
+    ]
+  },
+  "secondaryButton": {
+    "label": "JOIN OUR DISCORD",
+    "url": "https://discord.gg/e6EAYYgWMj"
   }
 }
