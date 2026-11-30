@@ -106,11 +106,25 @@ const socialsBody = (d, site) => {
     : empty(d, "Links coming soon.");
 };
 
+const privacyBody = (d) => {
+  const sections = (d.sections || []).map((s) => {
+    const paragraphs = (s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("\n");
+    const bullets = (s.bullets || []).length
+      ? `<ul>${s.bullets.map((item) => `<li>${esc(item)}</li>`).join("\n")}</ul>`
+      : "";
+    const links = (s.links || []).length
+      ? `<ul class="privacy-policy-links">${s.links.map((item) => `<li><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.label)}</a></li>`).join("\n")}</ul>`
+      : "";
+    return `<section class="privacy-policy-section"><h2>${esc(s.heading || "")}</h2>${paragraphs}${bullets}${links}</section>`;
+  }).join("\n");
+  return `<div class="privacy-policy">${sections}</div>`;
+};
 const PAGES = {
   "/games": { key: "games", title: "Games", body: gamesBody },
   "/updates": { key: "updates", title: "Updates", body: updatesBody },
   "/sneak-peeks": { key: "sneakPeeks", title: "Sneak Peeks", body: peeksBody },
   "/socials": { key: "socials", title: "Socials", body: socialsBody },
+  "/privacy": { key: "privacy", title: "Privacy Policy", body: privacyBody },
 };
 
 // ---------- Layout ----------
@@ -165,7 +179,7 @@ function layout(site, { title, description, urlPath, body, hero = "", banner = "
     ${body}
   </main>
   ${banner}
-  <footer>${esc(site.footer || "")}</footer>
+  <footer>${esc(site.footer || "")}<span class="footer-privacy"><a href="/privacy">Privacy Policy</a></span></footer>
   <script>
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const io = new IntersectionObserver((es) => es.forEach((e) => {

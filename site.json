@@ -1,170 +1,308 @@
 {
-  "name": "IRON HEART STUDIOS",
-  "tagline": "Forging Worlds. Creating Legacies.",
-  "description": "An independent game development studio creating immersive fantasy worlds and unforgettable adventures on Roblox.",
-  "language": "en-GB",
-  "theme": {
-    "background": "#090A0D",
-    "text": "#F1EEE8",
-    "muted": "#A6A19A",
-    "accent": "#A52D35",
-    "font": "Manrope"
-  },
-  "button": {
-    "label": "LET'S BUILD SOMETHING",
-    "url": "mailto:hello@ironheartstudios.co.uk"
-  },
-  "about": {
-    "heading": "A studio built on ambition",
-    "paragraphs": [
-      "Iron Heart Studios is an independent game development studio founded by Ollie, Luke and Sam.",
-      "We create worlds designed to be explored, stories worth discovering and experiences that stay with players long after they leave. Our work is driven by a shared passion for games, thoughtful design and the details that make a world feel alive.",
-      "Drawn to the atmosphere of medieval fantasy and adventure, we're focused on bringing bold ideas to life on Roblox. Every project is an opportunity to push further, learn more and build something players can make their own.",
-      "Built on ambition. Driven by creativity. Forged to create."
-    ]
-  },
-  "items": {
-    "heading": "What drives us",
-    "list": [
-      {
-        "title": "Worlds with depth",
-        "text": "Atmospheric places filled with secrets, discovery and details that reward curiosity."
-      },
-      {
-        "title": "Gameplay that matters",
-        "text": "Meaningful choices, satisfying progression and experiences worth returning to."
-      },
-      {
-        "title": "Craft without compromise",
-        "text": "A commitment to iteration, collaboration and raising the standard with every release."
-      }
-    ]
-  },
-  "contact": {
-    "heading": "Find us",
-    "email": "hello@ironheartstudios.co.uk",
-    "links": [
-      {
-        "label": "Discord",
-        "url": "https://discord.gg/e6EAYYgWMj"
-      },
-      {
-        "label": "Roblox Group",
-        "url": "https://www.roblox.com/communities/13265722/IHS-Iron-Heart-Studios"
-      }
-    ],
-    "nav": "Contact"
-  },
-  "footer": "© 2026 Iron Heart Studios. All rights reserved.",
-  "url": "https://www.ironheartstudios.co.uk",
-  "team": {
-    "heading": "The founders",
-    "nav": "Team",
-    "list": [
-      {
-        "name": "Ollie",
-        "role": "Co-Founder",
-        "text": "I'm Ollie and I'm the Director and Team lead for Iron Heart Studios. My job is to ensure that we point in the right direction and ensure all games are up to our standards."
-      },
-      {
-        "name": "Luke",
-        "role": "Co-Founder",
-        "text": "I'm Luke and I'm the Development Lead. I create ideas for games and turn them into reality. I work hard with my team to ensure each game meets our expectations."
-      },
-      {
-        "name": "Sam",
-        "role": "Co-Founder",
-        "text": "I'm Luke and I'm the Slop Lead. I ensure all our games are rinsed by AI before they are published to our platforms."
-      },
-      {
-        "name": "Claude",
-        "role": "Developer",
-        "text": "I'm Luke and I make all our games from scratch."
-      }
-    ]
-  },
-  "image": "/uploads/iron-heart-studios-group-banner-mx2ogwtu.webp",
-  "hero": {
-    "image": "/hero.webp"
-  },
-  "emblem": {
-    "image": "/emblem.webp",
-    "alt": "Iron Heart Studios emblem"
-  },
-  "banner": {
-    "image": "/banner.webp",
-    "alt": "A dark castle beneath a stormy sky with the Iron Heart Studios crest"
-  },
-  "nav": [
-    {
-      "label": "Home",
-      "url": "/"
-    },
-    {
-      "label": "Games",
-      "url": "/games"
-    },
-    {
-      "label": "Updates",
-      "url": "/updates"
-    },
-    {
-      "label": "Sneak Peeks",
-      "url": "/sneak-peeks"
-    },
-    {
-      "label": "Socials",
-      "url": "/socials"
-    },
-    {
-      "label": "Contact",
-      "url": "/#contact"
-    }
-  ],
-  "games": {
-    "heading": "Our games",
-    "intro": "The worlds we're building on Roblox.",
-    "empty": "Our games will appear here. Check back soon.",
-    "list": [
-      {
-        "title": "GraveHaul",
-        "text": "An Iron Heart Studios experience on Roblox.",
-        "url": "https://www.roblox.com/games/137857967367238/Gravehaul",
-        "label": "Play on Roblox"
-      }
-    ]
-  },
-  "updates": {
-    "heading": "Updates",
-    "intro": "News, progress and behind-the-scenes notes from the studio.",
-    "empty": "No updates yet. Check back soon.",
-    "list": []
-  },
-  "sneakPeeks": {
-    "heading": "Sneak peeks",
-    "intro": "Early looks at what we're working on.",
-    "empty": "Sneak peeks are coming soon.",
-    "list": []
-  },
-  "socials": {
-    "heading": "Find us online",
-    "intro": "Follow along, join the community and get in touch.",
-    "includeEmail": true,
-    "list": [
-      {
-        "label": "Discord",
-        "text": "Join our community",
-        "url": "https://discord.gg/e6EAYYgWMj"
-      },
-      {
-        "label": "Roblox Group",
-        "text": "IHS - Iron Heart Studios",
-        "url": "https://www.roblox.com/communities/13265722/IHS-Iron-Heart-Studios"
-      }
-    ]
-  },
-  "secondaryButton": {
-    "label": "JOIN OUR DISCORD",
-    "url": "https://discord.gg/e6EAYYgWMj"
-  }
+    "name":  "IRON HEART STUDIOS",
+    "tagline":  "Forging Worlds. Creating Legacies.",
+    "description":  "An independent game development studio creating immersive fantasy worlds and unforgettable adventures on Roblox.",
+    "language":  "en-GB",
+    "theme":  {
+                  "background":  "#090A0D",
+                  "text":  "#F1EEE8",
+                  "muted":  "#A6A19A",
+                  "accent":  "#A52D35",
+                  "font":  "Manrope"
+              },
+    "button":  {
+                   "label":  "LET\u0027S BUILD SOMETHING",
+                   "url":  "mailto:hello@ironheartstudios.co.uk"
+               },
+    "about":  {
+                  "heading":  "A studio built on ambition",
+                  "paragraphs":  [
+                                     "Iron Heart Studios is an independent game development studio founded by Ollie, Luke and Sam.",
+                                     "We create worlds designed to be explored, stories worth discovering and experiences that stay with players long after they leave. Our work is driven by a shared passion for games, thoughtful design and the details that make a world feel alive.",
+                                     "Drawn to the atmosphere of medieval fantasy and adventure, we\u0027re focused on bringing bold ideas to life on Roblox. Every project is an opportunity to push further, learn more and build something players can make their own.",
+                                     "Built on ambition. Driven by creativity. Forged to create."
+                                 ]
+              },
+    "items":  {
+                  "heading":  "What drives us",
+                  "list":  [
+                               {
+                                   "title":  "Worlds with depth",
+                                   "text":  "Atmospheric places filled with secrets, discovery and details that reward curiosity."
+                               },
+                               {
+                                   "title":  "Gameplay that matters",
+                                   "text":  "Meaningful choices, satisfying progression and experiences worth returning to."
+                               },
+                               {
+                                   "title":  "Craft without compromise",
+                                   "text":  "A commitment to iteration, collaboration and raising the standard with every release."
+                               }
+                           ]
+              },
+    "contact":  {
+                    "heading":  "Find us",
+                    "email":  "hello@ironheartstudios.co.uk",
+                    "links":  [
+                                  {
+                                      "label":  "Discord",
+                                      "url":  "https://discord.gg/e6EAYYgWMj"
+                                  },
+                                  {
+                                      "label":  "Roblox Group",
+                                      "url":  "https://www.roblox.com/communities/13265722/IHS-Iron-Heart-Studios"
+                                  }
+                              ],
+                    "nav":  "Contact"
+                },
+    "footer":  "© 2026 Iron Heart Studios. All rights reserved.",
+    "url":  "https://www.ironheartstudios.co.uk",
+    "team":  {
+                 "heading":  "The founders",
+                 "nav":  "Team",
+                 "list":  [
+                              {
+                                  "name":  "Ollie",
+                                  "role":  "Co-Founder",
+                                  "text":  "I\u0027m Ollie and I\u0027m the Director and Team lead for Iron Heart Studios. My job is to ensure that we point in the right direction and ensure all games are up to our standards."
+                              },
+                              {
+                                  "name":  "Luke",
+                                  "role":  "Co-Founder",
+                                  "text":  "I\u0027m Luke and I\u0027m the Development Lead. I create ideas for games and turn them into reality. I work hard with my team to ensure each game meets our expectations."
+                              },
+                              {
+                                  "name":  "Sam",
+                                  "role":  "Co-Founder",
+                                  "text":  "I\u0027m Luke and I\u0027m the Slop Lead. I ensure all our games are rinsed by AI before they are published to our platforms."
+                              },
+                              {
+                                  "name":  "Claude",
+                                  "role":  "Developer",
+                                  "text":  "I\u0027m Luke and I make all our games from scratch."
+                              }
+                          ]
+             },
+    "image":  "/uploads/iron-heart-studios-group-banner-mx2ogwtu.webp",
+    "hero":  {
+                 "image":  "/hero.webp"
+             },
+    "emblem":  {
+                   "image":  "/emblem.webp",
+                   "alt":  "Iron Heart Studios emblem"
+               },
+    "banner":  {
+                   "image":  "/banner.webp",
+                   "alt":  "A dark castle beneath a stormy sky with the Iron Heart Studios crest"
+               },
+    "nav":  [
+                {
+                    "label":  "Home",
+                    "url":  "/"
+                },
+                {
+                    "label":  "Games",
+                    "url":  "/games"
+                },
+                {
+                    "label":  "Updates",
+                    "url":  "/updates"
+                },
+                {
+                    "label":  "Sneak Peeks",
+                    "url":  "/sneak-peeks"
+                },
+                {
+                    "label":  "Socials",
+                    "url":  "/socials"
+                },
+                {
+                    "label":  "Contact",
+                    "url":  "/#contact"
+                }
+            ],
+    "games":  {
+                  "heading":  "Our games",
+                  "intro":  "The worlds we\u0027re building on Roblox.",
+                  "empty":  "Our games will appear here. Check back soon.",
+                  "list":  [
+                               {
+                                   "title":  "GraveHaul",
+                                   "text":  "An Iron Heart Studios experience on Roblox.",
+                                   "url":  "https://www.roblox.com/games/137857967367238/Gravehaul",
+                                   "label":  "Play on Roblox"
+                               }
+                           ]
+              },
+    "updates":  {
+                    "heading":  "Updates",
+                    "intro":  "News, progress and behind-the-scenes notes from the studio.",
+                    "empty":  "No updates yet. Check back soon.",
+                    "list":  [
+
+                             ]
+                },
+    "sneakPeeks":  {
+                       "heading":  "Sneak peeks",
+                       "intro":  "Early looks at what we\u0027re working on.",
+                       "empty":  "Sneak peeks are coming soon.",
+                       "list":  [
+
+                                ]
+                   },
+    "socials":  {
+                    "heading":  "Find us online",
+                    "intro":  "Follow along, join the community and get in touch.",
+                    "includeEmail":  true,
+                    "list":  [
+                                 {
+                                     "label":  "Discord",
+                                     "text":  "Join our community",
+                                     "url":  "https://discord.gg/e6EAYYgWMj"
+                                 },
+                                 {
+                                     "label":  "Roblox Group",
+                                     "text":  "IHS - Iron Heart Studios",
+                                     "url":  "https://www.roblox.com/communities/13265722/IHS-Iron-Heart-Studios"
+                                 }
+                             ]
+                },
+    "secondaryButton":  {
+                            "label":  "JOIN OUR DISCORD",
+                            "url":  "https://discord.gg/e6EAYYgWMj"
+                        },
+    "privacy":  {
+                    "heading":  "Privacy Policy",
+                    "intro":  "Last updated: 30 November 2026. This notice explains what information may be processed when you visit the Iron Heart Studios website, contact the studio, or use its password-protected website editor.",
+                    "sections":  [
+                                     {
+                                         "heading":  "Who operates this website",
+                                         "paragraphs":  [
+                                                            "The data controller for this website is Iron Heart Studios (we, us or our). The website address is https://www.ironheartstudios.co.uk.",
+                                                            "For privacy questions or requests about personal information, email hello@ironheartstudios.co.uk. Please use the subject line Privacy request so your message can be directed appropriately."
+                                                        ]
+                                     },
+                                     {
+                                         "heading":  "Information we process",
+                                         "paragraphs":  [
+                                                            "You can read the public pages without creating an account or entering personal information. At the date of this notice, the public website does not offer visitor accounts, comments, a sign-up form or a website contact form.",
+                                                            "When your browser requests a page or image, our hosting and network providers may process technical information needed to deliver and protect the website. This can include your IP address, the date and time of a request, the page or file requested, your browser and device details, the referring page, and technical or security events.",
+                                                            "If you choose to email us, we receive the email address and name shown in your message, the contents of your message, and any other information you decide to include. Please do not send passwords, payment details or sensitive personal information by email.",
+                                                            "The password-protected /admin area is intended only for authorised studio administrators. When an administrator signs in, the server checks the password, creates a session cookie and temporarily uses the request IP address to limit repeated failed login attempts. When an administrator saves site changes, the edited website content and any uploaded images are sent to the studio GitHub repository."
+                                                        ]
+                                     },
+                                     {
+                                         "heading":  "Why we use information",
+                                         "paragraphs":  [
+                                                            "We use information only where it is needed for the purposes described below. Depending on the activity, our lawful basis under UK data protection law is our legitimate interests in running, securing and maintaining the website, taking steps at your request before entering a contract, or meeting a legal obligation."
+                                                        ],
+                                         "bullets":  [
+                                                         "To deliver the pages and images you request, keep the website working, diagnose errors and protect it against misuse or attacks.",
+                                                         "To read and respond to messages that you choose to send to the studio, and to keep relevant records of business enquiries.",
+                                                         "To authenticate authorised administrators, protect the editor against repeated password attempts, and publish website updates requested by the studio team.",
+                                                         "To comply with legal requirements and establish, exercise or defend legal claims where necessary."
+                                                     ]
+                                     },
+                                     {
+                                         "heading":  "Cookies and similar technologies",
+                                         "paragraphs":  [
+                                                            "The public pages do not currently use analytics or advertising cookies in the website code reviewed for this notice.",
+                                                            "The /admin editor uses one strictly necessary authentication cookie named ihs_admin so an authorised administrator can remain signed in. It is marked HttpOnly and SameSite=Strict, is restricted to the /admin path, uses the Secure flag over HTTPS, and expires after 12 hours. It is not used for advertising or cross-site tracking. If you do not use the admin area, this login cookie is not set by the website."
+                                                        ]
+                                     },
+                                     {
+                                         "heading":  "Service providers and external websites",
+                                         "paragraphs":  [
+                                                            "We use service providers to operate the website and its administrative tools. They process information only as needed to provide their services to us and under their own terms and privacy arrangements.",
+                                                            "Railway hosts the website. Its infrastructure may process technical request information and operational logs for delivery, security and troubleshooting. Railway\u0027s published log-retention period depends on the plan used by the service.",
+                                                            "Google Fonts is loaded from Google\u0027s servers so the site can display its chosen typeface. When your browser requests a font, Google necessarily receives technical request information such as your IP address. Google publishes information about how it handles Google Fonts requests in its privacy documentation.",
+                                                            "GitHub stores the website source and content repository. When an authorised administrator saves changes through /admin, the website sends the updated site content and uploaded images to that repository. Ordinary public browsing does not require a visitor to sign in to GitHub.",
+                                                            "The website also contains links to external services such as Roblox and Discord. If you follow one of those links, that service will process information under its own privacy notice. We do not control the privacy practices of external websites."
+                                                        ],
+                                         "links":  [
+                                                       {
+                                                           "label":  "Railway Privacy Policy",
+                                                           "url":  "https://railway.com/legal/privacy"
+                                                       },
+                                                       {
+                                                           "label":  "Railway Data Processing Addendum",
+                                                           "url":  "https://railway.com/legal/dpa"
+                                                       },
+                                                       {
+                                                           "label":  "Google Privacy Policy",
+                                                           "url":  "https://policies.google.com/privacy"
+                                                       },
+                                                       {
+                                                           "label":  "Google Fonts privacy information",
+                                                           "url":  "https://fonts.googleblog.com/2022/11/your-privacy-and-google-fonts.html"
+                                                       },
+                                                       {
+                                                           "label":  "GitHub Privacy Statement",
+                                                           "url":  "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                                                       },
+                                                       {
+                                                           "label":  "Roblox Privacy Policy",
+                                                           "url":  "https://en.help.roblox.com/hc/en-us/articles/115004630823-Roblox-Privacy-and-Cookie-Policy"
+                                                       },
+                                                       {
+                                                           "label":  "Discord Privacy Policy",
+                                                           "url":  "https://discord.com/privacy"
+                                                       }
+                                                   ]
+                                     },
+                                     {
+                                         "heading":  "International processing",
+                                         "paragraphs":  [
+                                                            "Some of our service providers operate internationally. This means technical information or administrator-submitted website content may be processed in the United Kingdom, the United States or other countries where those providers or their infrastructure operate. Where UK data protection law requires it, international transfers must be covered by an appropriate legal safeguard, such as UK adequacy regulations, the UK Extension to the EU-US Data Privacy Framework, or approved contractual transfer clauses. The providers\u0027 privacy and data-processing documents explain their current arrangements."
+                                                        ]
+                                     },
+                                     {
+                                         "heading":  "How long information is kept",
+                                         "paragraphs":  [
+                                                            "The admin authentication cookie expires after 12 hours. Information used to limit failed admin login attempts is held temporarily in application memory and is cleared after the rate-limit period or when the application restarts.",
+                                                            "Railway retains platform logs for a period that depends on the hosting plan. Its current published periods are 3 days for Free, 7 days for Trial or Hobby, 30 days for Pro, and up to 90 days for Enterprise. The period that applies depends on the plan attached to this website and may change; see Railway\u0027s documentation for current details.",
+                                                            "We keep emails and business correspondence for as long as reasonably necessary to respond, manage the relationship, keep relevant business records, meet legal obligations or deal with disputes. We review information and delete or anonymise it when it is no longer needed for those purposes."
+                                                        ],
+                                         "links":  [
+                                                       {
+                                                           "label":  "Railway log-retention documentation",
+                                                           "url":  "https://docs.railway.com/observability/logs"
+                                                       }
+                                                   ]
+                                     },
+                                     {
+                                         "heading":  "Your data protection rights",
+                                         "paragraphs":  [
+                                                            "Depending on the circumstances and the lawful basis we rely on, you may have the right to ask for access to your personal information, correction of inaccurate information, deletion, restriction of processing, or to object to processing based on our legitimate interests. You may also have a right to receive or transfer information you provided to us where the legal conditions for data portability are met. These rights are not absolute and some legal exceptions can apply.",
+                                                            "To make a request, email hello@ironheartstudios.co.uk. We may need to verify your identity before responding. You also have the right to complain to the UK Information Commissioner\u0027s Office (ICO) if you are unhappy with how your information has been handled."
+                                                        ],
+                                         "links":  [
+                                                       {
+                                                           "label":  "Information Commissioner\u0027s Office - make a complaint",
+                                                           "url":  "https://ico.org.uk/make-a-complaint/"
+                                                       }
+                                                   ]
+                                     },
+                                     {
+                                         "heading":  "Children and younger visitors",
+                                         "paragraphs":  [
+                                                            "We know that games and services linked from a Roblox studio website may be of interest to younger people. The website itself does not provide player accounts, public chat or a sign-up service, and we do not ask children to submit personal information through the public pages.",
+                                                            "Please do not include private details about yourself or someone else in messages, public posts or information submitted to the studio. If a parent or guardian believes a child has sent us personal information that should not have been shared, please contact us at hello@ironheartstudios.co.uk so we can review it. Roblox and Discord have their own age requirements and privacy notices."
+                                                        ]
+                                     },
+                                     {
+                                         "heading":  "Security and automated decisions",
+                                         "paragraphs":  [
+                                                            "We use reasonable technical and organisational measures to protect the website and the information handled through it. No website or internet transmission can be guaranteed to be completely secure.",
+                                                            "We do not use personal information collected through this website to make decisions about visitors solely by automated means, and we do not use it for profiling."
+                                                        ]
+                                     },
+                                     {
+                                         "heading":  "Changes to this notice",
+                                         "paragraphs":  [
+                                                            "We may update this notice when the website, the services we use or our data practices change. The latest version will be published on this page with its updated date."
+                                                        ]
+                                     }
+                                 ]
+                }
 }

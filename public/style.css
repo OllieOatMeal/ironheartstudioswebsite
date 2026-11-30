@@ -248,3 +248,14 @@ footer {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+/* Privacy policy page */
+.privacy-policy { max-width: 820px; margin: 0 auto; }
+.privacy-policy-section { padding: 28px 0; border-top: 1px solid var(--line); }
+.privacy-policy-section:first-child { padding-top: 12px; border-top: 0; }
+.privacy-policy-section h2 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(1.2rem, 2.6vw, 1.65rem); font-weight: 500; }
+.privacy-policy-section p, .privacy-policy-section li { color: var(--muted); font-size: .9rem; line-height: 1.9; }
+.privacy-policy-section ul { padding-left: 1.4rem; }
+.privacy-policy-section a { color: var(--gold); text-underline-offset: 3px; }
+footer .footer-privacy { display: block; margin-top: 10px; }
+footer .footer-privacy a { color: var(--gold); font-size: .7rem; letter-spacing: .04em; text-decoration: none; text-transform: none; }
+footer .footer-privacy a:hover { color: var(--text); text-decoration: underline; }
