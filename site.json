@@ -74,12 +74,12 @@
       {
         "name": "Sam",
         "role": "Co-Founder",
-        "text": "I'm Luke and I'm the Slop Lead. I ensure all our games are rinsed by AI before they are published to our platforms."
+        "text": "I'm Sam and I'm the Slop Lead. I ensure all our games are rinsed by AI before they are published to our platforms."
       },
       {
         "name": "Claude",
         "role": "Developer",
-        "text": "I'm Luke and I make all our games from scratch."
+        "text": "I'm Claude and I make all our games from scratch."
       }
     ]
   },
